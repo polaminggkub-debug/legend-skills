@@ -1,5 +1,5 @@
 ---
-name: design-council
+name: jobs
 description: Before proposing, choosing or approving any feature, product change, UX flow, screen design or "what should we build next" list, run a design council - load steve, ui-ux-pro-max and chris; judge it the way Apple design and Apple App Review would ("how would Steve Jobs build this?"); get independent verdicts from Fable 5.2, ChatGPT and Gemini; then give the owner only the short list of what to build or change. Use it every time, without being asked, when work turns from "what is there" to "what should we do": feature proposals, research results, customer asks, redesigns, roadmap picks, N-item wish lists, "เสนอมาก่อน", "ควรทำไหม", "ทำอะไรต่อ", "ปรับปรุงอะไรดี", "ออกแบบ". Not for pure bug fixes whose cause is already known.
 ---
 
