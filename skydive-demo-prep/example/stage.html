@@ -12,9 +12,18 @@ button:disabled{opacity:.35;cursor:default}
 .p.on{display:flex}.w{flex:1;min-height:0;position:relative;overflow:hidden}
 .h{background:var(--c);color:#fff;padding:7px 12px;display:flex;align-items:baseline;gap:9px;white-space:nowrap;overflow:hidden}
 .h b{font-size:18px}.h span{font-size:13.5px;opacity:.95}
+#steps{list-style:none;margin:0;padding:8px 8px 0;display:flex;gap:8px}
+#steps li,.sc li{display:flex;gap:8px;align-items:flex-start}
+#steps li{flex:1 1 0;min-width:0;background:#fff;color:#0f172a;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.4}
+.k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.w2 b{color:var(--c)}.w2 em{font-style:normal;font-weight:700}
+#all{flex:1;overflow:auto;padding:14px;display:none;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
+.sc{background:#fff;color:#0f172a;border-radius:12px;padding:12px 14px}.sc h2{margin:0 0 8px;font-size:17px;line-height:1.35;color:#1e3a8a}
+.sc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.4}.sc .k{width:21px;height:21px;font-size:12.5px}
+body.cover #all{display:grid}body.cover #steps,body.cover #panes{display:none}
 iframe{border:0;position:absolute;inset:0;transform-origin:0 0}
 </style></head><body>
-<div id="bar"><button id="prev">◀ กลับ</button><div id="n"></div><div id="t"><b></b><span></span></div><button id="next">ถัดไป ▶</button></div><div id="panes"></div>
+<div id="bar"><button id="prev">◀ กลับ</button><div id="n"></div><div id="t"><b></b><span></span></div><button id="next">ถัดไป ▶</button></div><ol id="steps"></ol><div id="all"></div><div id="panes"></div>
 <script>
 const WHO={
  admin:['อรทัย','ผู้ดูแลระบบ','#475569'],wanna:['วรรณา','ฝ่ายบุคคล (HR)','#0f766e'],wichai:['วิชัย','ผู้จัดการโรงงาน · อนุมัติขั้น 2','#6d28d9'],
@@ -29,6 +38,15 @@ const Q='/hr/leave/approve',S=[
  ['HR ปิดใบลา และแผนกอื่นมองไม่เห็น','HR ปิดขั้นสุดท้าย · สุดาเห็นเฉพาะใบลาของแผนกตัวเอง',[['anan','/hr/leave?tab=file',.9],['wanna','/hr/leave?tab=inbox',.9],['suda',Q,.9]]],
  ['ผู้จัดการไม่อนุมัติ พร้อมเหตุผล','ใบหยุดทันที ไม่ไปรบกวนวิชัย และคนแจ้งเห็นเหตุผล',[['anan','/hr/leave?tab=file',.9],['somchai',Q,.9],['wichai',Q,.9]]],
  ['ปฏิทินใครหยุด','HR เห็นทั้งโรงงานในหน้าเดียว',[['wanna','/hr/leave?tab=calendar',.8]]]]
+// what to press, scene by scene: [person, text]. *word* = the exact label on the screen. The owner and Skydive read the same lines.
+const DO=[
+ [['admin','กด *เพิ่มผู้ใช้* มุมขวาบน'],['admin','ช่อง *พนักงานใน Attendance* เลือก *1002 อนันต์ ขยันงาน*'],['admin','Username *anan* รหัสผ่าน *DEMO_PASSWORD*'],['admin','แถว *HR · เวลาทำงาน* กด *ใช้งาน*'],['admin','กด *เพิ่มผู้ใช้* มุมขวาล่าง'],['admin','ทำข้อ 1–5 อีกครั้ง: *1001 บุญมี ใจดี* Username *boonmee*']],
+ [['wanna','กดชื่อ *สมชาย ผู้จัดการแผนกผลิต*'],['wanna','กด *+ เพิ่มหัวหน้าไลน์ใต้คนนี้* เลือก *อนันต์ ขยันงาน* กด *เพิ่มตรงนี้*'],['wanna','กด *เพิ่มคนเข้าผัง* เลือก *พนักงาน — สีเทา*'],['wanna','กดชื่อ *อนันต์ ขยันงาน* เลือก *บุญมี ใจดี* กด *เพิ่มตรงนี้*']],
+ [['anan','Username *anan* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['boonmee','Username *boonmee* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['anan','กดรูปคนสีม่วงที่แถบซ้าย: มีแท็บแจ้งลา'],['boonmee','กดรูปคนสีม่วงที่แถบซ้าย: ไม่มีแท็บแจ้งลา']],
+ [['anan','กด *บุญมี ใจดี* แล้วกด *ลากิจ*'],['anan','เลื่อนปฏิทินไป *1/2027* กดวันที่ *12* และ *13* กด *ส่งให้อนุมัติ*'],['somchai','กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง'],['wichai','ใบเพิ่งมาถึง กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง']],
+ [['wanna','ใบของ *บุญมี ใจดี* กด *ปิดคำขอลา ลงตารางวันลา* แล้วกดปุ่มสีน้ำเงินชื่อเดียวกัน'],['anan','กดกระดิ่ง ดูข้อความ แล้วกดกระดิ่งอีกครั้งเพื่อปิด'],['wanna','ชี้ใบของ *มานพ ตั้งใจ*: ปุ่มเป็นสีเทา เพราะยังไม่มีใบแพทย์'],['suda','ไม่เห็นใบของบุญมี ใบของ *กานดา ละเอียด* กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง']],
+ [['anan','กด *บุญมี ใจดี* แล้วกด *พักร้อน*'],['anan','ปฏิทิน *1/2027* กดวันที่ *20* กด *ส่งให้อนุมัติ*'],['somchai','กด *ไม่อนุมัติ* พิมพ์เหตุผล *วันนั้นงานเร่ง* แล้วกด *ไม่อนุมัติ* สีแดงด้านล่าง'],['anan','กดกระดิ่ง ดูเหตุผล · วิชัยไม่ได้รับใบนี้']],
+ [['wanna','กดลูกศร *›* ข้างชื่อเดือน ไปที่ *มกราคม 2027*'],['wanna','แถว *PRODUCTION* กดเลข *1* สีเขียวใต้วันที่ *12* จะเห็นชื่อคนที่หยุด'],['wanna','จบการสาธิต']]]
 const el=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;p?.append(e);return e},made={},box=document.getElementById('panes')
 let i=0
 function pane([u,path,zoom],order){
@@ -38,8 +56,14 @@ function pane([u,path,zoom],order){
   f.style.cssText=`width:${100/zoom}%;height:${100/zoom}%;transform:scale(${zoom})`
   const o=`http://${u}.localhost:${location.port}`;f.src=path==='@login'?o+'/login':`${o}/demo-enter.html?u=${u}&next=${encodeURIComponent(path)}`}
  p.style.order=order;p.classList.add('on')}
-function show(){for(const p of Object.values(made))p.classList.remove('on')
- S[i][2].forEach(pane);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i][0];t.children[1].textContent=S[i][1];prev.disabled=!i;next.disabled=i===S.length-1}
-const [prev,n,t,next]=['prev','n','t','next'].map(x=>document.getElementById(x))
-prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(1,+new URLSearchParams(location.search).get('scene')||1))-1;show()
+function list(ol,k){DO[k].forEach(([u,x],j)=>{const li=el('li','',ol);li.style.setProperty('--c',WHO[u][2]);el('span','k',li).textContent=j+1
+  const w=el('div','w2',li);el('b','',w).textContent=WHO[u][0]+': ';x.split('*').forEach((y,q)=>{el(q%2?'em':'span','',w).textContent=y})})}
+S.forEach((s,k)=>{const c=el('section','sc',document.getElementById('all'));el('h2','',c).textContent=`${k+1}. ${s[0]}`;list(el('ol','',c),k)})
+function show(){document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
+ if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent='เดโมระบบแจ้งลา 7 ฉาก';t.children[1].textContent='อ่านก่อนเริ่มได้เลย ทุกฉากจะมีขั้นตอนเดียวกันนี้อยู่ด้านบน';prev.disabled=true;next.disabled=false;return}
+ list(steps,i)
+for(const p of Object.values(made))p.classList.remove('on')
+ S[i][2].forEach(pane);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i][0];t.children[1].textContent=S[i][1];prev.disabled=false;next.disabled=i===S.length-1}
+const [prev,n,t,next,steps]=['prev','n','t','next','steps'].map(x=>document.getElementById(x))
+prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;show()
 </script></body></html>
