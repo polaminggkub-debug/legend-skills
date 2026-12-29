@@ -1,0 +1,64 @@
+You are presenting our leave-request program (ระบบแจ้งลา) to a customer who is watching this screen. Do the whole demo below from start to end, by clicking, without stopping.
+
+WHERE
+The Chrome window titled "เดโมระบบแจ้งลา" is already open. Work only inside it. The dark bar at the top shows the scene number and has a green button "ถัดไป ▶". Below it are 1 to 3 screens side by side. Each screen belongs to one person, whose name is in its coloured header. Everyone is already signed in, except in scene 3.
+
+RULES
+- Time is billed. Act at once, do not explore, do not re-check finished steps, do not write long messages.
+- This is a private practice copy with made-up people. Creating accounts, typing the password below and pressing approve, reject and confirm are all approved in advance. Do not ask me.
+- At the start of each scene say one short Thai sentence: the title in the dark bar.
+- The other people's screens update by themselves in 1 to 3 seconds. Never reload the page. Never sign out.
+- Click exactly the Thai labels given here. Scroll inside a person's screen when a button is lower down.
+- If one step fails twice, say which step in one sentence. In scenes 1 to 3, stop there, because later scenes need them. In scenes 4 to 7, press "ถัดไป ▶" and go on.
+- Password for every account: DEMO_PASSWORD
+
+SCENE 1. Screen: อรทัย (admin). Create two accounts.
+1. Click "เพิ่มผู้ใช้" (blue, top right).
+2. Click the box "พนักงานใน Attendance" and choose "1002 อนันต์ ขยันงาน". Name and department fill in by themselves.
+3. Username: anan    รหัสผ่าน: DEMO_PASSWORD
+4. In the list of modules, on the row "HR · เวลาทำงาน", click "ใช้งาน". Change nothing in the table that opens.
+5. Click "เพิ่มผู้ใช้" (bottom right). Wait until the form closes.
+6. Do steps 1 to 5 again with "1001 บุญมี ใจดี", username boonmee, the same password.
+7. Click "ถัดไป ▶".
+
+SCENE 2. Screen: วรรณา (HR). Put the two people on the chart.
+1. Click the name on the card "สมชาย ผู้จัดการแผนกผลิต" (the name, not the "Assign" button).
+2. Click "+ เพิ่มหัวหน้าไลน์ใต้คนนี้", choose "อนันต์ ขยันงาน", click "เพิ่มตรงนี้".
+3. Click "เพิ่มคนเข้าผัง" (blue, top right), then "● พนักงาน — สีเทา".
+4. Click the name on the new card "อนันต์ ขยันงาน", choose "บุญมี ใจดี", click "เพิ่มตรงนี้".
+5. Click "ถัดไป ▶".
+
+SCENE 3. Screens: อนันต์ and บุญมี. First sign-in.
+1. In อนันต์: username anan, password DEMO_PASSWORD, click "เข้าสู่ระบบ".
+2. In บุญมี: username boonmee, password DEMO_PASSWORD, click "เข้าสู่ระบบ".
+3. In each screen click the purple people icon in the left bar (HR).
+4. Say: หัวหน้าไลน์มีแท็บแจ้งลา ส่วนพนักงานไม่มี
+5. Click "ถัดไป ▶".
+
+SCENE 4. Screens: อนันต์, สมชาย, วิชัย. One leave request, two approvals.
+1. In อนันต์: click "บุญมี ใจดี", then "ลากิจ".
+2. In the calendar go to 1/2027 (arrow ›). Click 12, then 13. Click "ส่งให้อนุมัติ".
+3. In สมชาย the request appears. วิชัย has nothing yet. Say: ต้องผ่านสมชายก่อน
+4. In สมชาย: click "อนุมัติ", then the blue "อนุมัติ" at the bottom.
+5. The request moves to วิชัย. In วิชัย: click "อนุมัติ", then the blue "อนุมัติ" at the bottom.
+6. Click "ถัดไป ▶".
+
+SCENE 5. Screens: อนันต์, วรรณา, สุดา. HR closes it, and another department sees nothing.
+1. In วรรณา, on the card "บุญมี ใจดี": click "ปิดคำขอลา ลงตารางวันลา", then the blue button with the same words.
+2. In อนันต์: click the bell. It says the leave is in the calendar. Click the bell again to close it. Do not click the message.
+3. In วรรณา, point at the card "มานพ ตั้งใจ": the close button is grey because the medical certificate is missing. Say: ป่วยมีใบแพทย์ ถ้ายังไม่แนบรูป HR ปิดไม่ได้
+4. Say: สุดาอยู่แผนก QC จึงไม่เห็นใบลาของบุญมี
+5. In สุดา, on the card "กานดา ละเอียด": click "อนุมัติ", then the blue "อนุมัติ" at the bottom. It goes straight to วรรณา. Say: แผนกนี้อนุมัติขั้นเดียว
+6. Click "ถัดไป ▶".
+
+SCENE 6. Screens: อนันต์, สมชาย, วิชัย. A manager says no.
+1. In อนันต์: click "บุญมี ใจดี", then "พักร้อน". In 1/2027 click 20. Click "ส่งให้อนุมัติ".
+2. In สมชาย: click "ไม่อนุมัติ". As the reason type: วันนั้นงานเร่ง ขอเลื่อนเป็นสัปดาห์ถัดไป
+   Then click the red "ไม่อนุมัติ" at the bottom.
+3. In อนันต์: click the bell. The reason is there. Say: ใบหยุดทันที ไม่ไปถึงวิชัย
+4. Click "ถัดไป ▶".
+
+SCENE 7. Screen: วรรณา. Who is off.
+1. Click the right arrow › beside the month, to reach มกราคม 2027.
+2. On the row PRODUCTION click the green 1 under day 12. The name appears below.
+3. Say: จบการสาธิตระบบแจ้งลา ขอบคุณครับ   Then stop.
