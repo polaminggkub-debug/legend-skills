@@ -1,0 +1,45 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>เดโมระบบแจ้งลา</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1220;color:#e5edf7;font-family:"Sukhumvit Set","Noto Sans Thai",Thonburi,sans-serif}
+body{display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#111b2e}
+#n{font-size:15px;font-weight:700;color:#93c5fd;white-space:nowrap}
+#t{flex:1;min-width:0}#t b{display:block;font-size:21px;line-height:1.35}#t span{font-size:14.5px;color:#b6c4d8}
+button{font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:10px;cursor:pointer;padding:12px 18px}
+#next{background:#22c55e;color:#04210e;min-width:150px}#prev{background:#24324b;color:#e5edf7}
+button:disabled{opacity:.35;cursor:default}
+#panes{flex:1;display:flex;gap:8px;padding:8px;min-height:0}
+.p{flex:1;min-width:0;display:none;flex-direction:column;border-radius:12px;overflow:hidden;border:3px solid var(--c);background:#fff}
+.p.on{display:flex}.w{flex:1;min-height:0;position:relative;overflow:hidden}
+.h{background:var(--c);color:#fff;padding:7px 12px;display:flex;align-items:baseline;gap:9px;white-space:nowrap;overflow:hidden}
+.h b{font-size:18px}.h span{font-size:13.5px;opacity:.95}
+iframe{border:0;position:absolute;inset:0;transform-origin:0 0}
+</style></head><body>
+<div id="bar"><button id="prev">◀ กลับ</button><div id="n"></div><div id="t"><b></b><span></span></div><button id="next">ถัดไป ▶</button></div><div id="panes"></div>
+<script>
+const WHO={
+ admin:['อรทัย','ผู้ดูแลระบบ','#475569'],wanna:['วรรณา','ฝ่ายบุคคล (HR)','#0f766e'],wichai:['วิชัย','ผู้จัดการโรงงาน · อนุมัติขั้น 2','#6d28d9'],
+ somchai:['สมชาย','ผู้จัดการแผนกผลิต · อนุมัติขั้น 1','#a21caf'],suda:['สุดา','ผู้จัดการแผนก QC · คนละแผนก','#b45309'],
+ anan:['อนันต์','หัวหน้าไลน์ผลิต · คนแจ้งลา','#1d4ed8'],boonmee:['บุญมี','พนักงานผลิต · คนที่ลา','#be123c']}
+// [person, path, zoom, key?]  path '@login' = the real sign-in page (typed by hand)
+const Q='/hr/leave/approve',S=[
+ ['สร้างบัญชีให้พนักงานใหม่ 2 คน','ผู้ดูแลระบบสร้างบัญชีให้ อนันต์ (หัวหน้าไลน์) และ บุญมี (พนักงาน)',[['admin','/settings/users',.8]]],
+ ['วางคนลงผัง ใบลาจะเดินตามผังนี้เอง','แผนกผลิตอนุมัติ 2 ขั้น คือ สมชาย แล้วไป วิชัย · แผนก QC อนุมัติขั้นเดียว คือ สุดา',[['wanna','/hr/teams',.8]]],
+ ['พนักงานใหม่เข้าใช้งานครั้งแรก','คนละบทบาท เห็นไม่เหมือนกัน: หัวหน้าไลน์แจ้งลาได้ พนักงานดูได้อย่างเดียว',[['anan','@login',.9],['boonmee','@login',.9]]],
+ ['แจ้งลา แล้วขึ้นไปทีละขั้น','อนันต์แจ้งลาแทนบุญมี · สมชายอนุมัติก่อน แล้วจึงถึงวิชัย',[['anan','/hr/leave?tab=file',.9],['somchai',Q,.9],['wichai',Q,.9]]],
+ ['HR ปิดใบลา และแผนกอื่นมองไม่เห็น','HR ปิดขั้นสุดท้าย · สุดาเห็นเฉพาะใบลาของแผนกตัวเอง',[['anan','/hr/leave?tab=file',.9],['wanna','/hr/leave?tab=inbox',.9],['suda',Q,.9]]],
+ ['ผู้จัดการไม่อนุมัติ พร้อมเหตุผล','ใบหยุดทันที ไม่ไปรบกวนวิชัย และคนแจ้งเห็นเหตุผล',[['anan','/hr/leave?tab=file',.9],['somchai',Q,.9],['wichai',Q,.9]]],
+ ['ปฏิทินใครหยุด','HR เห็นทั้งโรงงานในหน้าเดียว',[['wanna','/hr/leave?tab=calendar',.8]]]]
+const el=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;p?.append(e);return e},made={},box=document.getElementById('panes')
+let i=0
+function pane([u,path,zoom],order){
+ const k=u+path+(u==='anan'?i:''); let p=made[k]
+ if(!p){p=made[k]=el('div','p',box);p.style.setProperty('--c',WHO[u][2]);const h=el('div','h',p);el('b','',h).textContent=WHO[u][0];el('span','',h).textContent=WHO[u][1]
+  const w=el('div','w',p),f=el('iframe','',w);f.title=WHO[u][0];f.allow='clipboard-read;clipboard-write'
+  f.style.cssText=`width:${100/zoom}%;height:${100/zoom}%;transform:scale(${zoom})`
+  const o=`http://${u}.localhost:${location.port}`;f.src=path==='@login'?o+'/login':`${o}/demo-enter.html?u=${u}&next=${encodeURIComponent(path)}`}
+ p.style.order=order;p.classList.add('on')}
+function show(){for(const p of Object.values(made))p.classList.remove('on')
+ S[i][2].forEach(pane);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i][0];t.children[1].textContent=S[i][1];prev.disabled=!i;next.disabled=i===S.length-1}
+const [prev,n,t,next]=['prev','n','t','next'].map(x=>document.getElementById(x))
+prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(1,+new URLSearchParams(location.search).get('scene')||1))-1;show()
+</script></body></html>

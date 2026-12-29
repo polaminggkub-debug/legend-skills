@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>เข้าใช้งาน</title><body style="font:16px sans-serif;background:#0f172a;color:#cbd5e1;display:grid;place-items:center;height:100vh;margin:0"><p id=m>กำลังเข้าใช้งาน…</p>
+<script type="module">
+// Private demo copy only: signs one made-up person in, then opens their screen.
+localStorage.setItem('app-version','v3')
+const KEY='sb-[::1]-auth-token', q=new URLSearchParams(location.search), u=q.get('u'), next=q.get('next')||'/', A='__ANON__', m=document.getElementById('m')
+try{
+  let s=null; try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  const fresh=s?.expires_at*1000>Date.now()+600000 && s.user?.email===u+'@worker.example.local'
+    && (await fetch('http://[::1]:63821/auth/v1/user',{headers:{apikey:A,Authorization:'Bearer '+s.access_token}})).ok
+  if(!fresh){
+    const r=await fetch('http://[::1]:63821/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:A,'content-type':'application/json'},body:JSON.stringify({email:u+'@worker.example.local',password:'DEMO_PASSWORD'})})
+    if(!r.ok) throw new Error('ยังไม่มีบัญชีนี้: '+u)
+    s=await r.json(); s.expires_at??=Math.floor(Date.now()/1000)+s.expires_in; localStorage.setItem(KEY,JSON.stringify(s))
+  }
+  location.replace(next)
+}catch(e){m.textContent=e.message}
+</script>
