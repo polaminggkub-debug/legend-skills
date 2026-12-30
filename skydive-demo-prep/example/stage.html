@@ -40,7 +40,7 @@ const Q='/hr/leave/approve',S=[
  ['ปฏิทินใครหยุด','HR เห็นทั้งโรงงานในหน้าเดียว',[['wanna','/hr/leave?tab=calendar',.8]]]]
 // what to press, scene by scene: [person, text]. *word* = the exact label on the screen. The owner and Skydive read the same lines.
 const DO=[
- [['admin','กด *เพิ่มผู้ใช้* มุมขวาบน'],['admin','ช่อง *พนักงานใน Attendance* เลือก *1002 อนันต์ ขยันงาน*'],['admin','Username *anan* รหัสผ่าน *DEMO_PASSWORD*'],['admin','แถว *HR · เวลาทำงาน* กด *ใช้งาน*'],['admin','กด *เพิ่มผู้ใช้* มุมขวาล่าง'],['admin','ทำข้อ 1–5 อีกครั้ง: *1001 บุญมี ใจดี* Username *boonmee*']],
+ [['admin','กด *เพิ่มผู้ใช้* มุมขวาบน'],['admin','ช่อง *พนักงานใน Attendance* เลือก *1002 อนันต์ ขยันงาน*'],['admin','Username *anan* รหัสผ่าน *DEMO_PASSWORD*'],['admin','แถว *HR · เวลาทำงาน* กด *ใช้งาน*'],['admin','กด *เพิ่มผู้ใช้* มุมขวาล่าง แล้วทำข้อ 1–5 อีกครั้ง: *1001 บุญมี ใจดี* Username *boonmee*']],
  [['wanna','กดชื่อ *สมชาย ผู้จัดการแผนกผลิต*'],['wanna','กด *+ เพิ่มหัวหน้าไลน์ใต้คนนี้* เลือก *อนันต์ ขยันงาน* กด *เพิ่มตรงนี้*'],['wanna','กด *เพิ่มคนเข้าผัง* เลือก *พนักงาน — สีเทา*'],['wanna','กดชื่อ *อนันต์ ขยันงาน* เลือก *บุญมี ใจดี* กด *เพิ่มตรงนี้*']],
  [['anan','Username *anan* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['boonmee','Username *boonmee* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['anan','กดรูปคนสีม่วงที่แถบซ้าย: มีแท็บแจ้งลา'],['boonmee','กดรูปคนสีม่วงที่แถบซ้าย: ไม่มีแท็บแจ้งลา']],
  [['anan','กด *บุญมี ใจดี* แล้วกด *ลากิจ*'],['anan','เลื่อนปฏิทินไป *1/2027* กดวันที่ *12* และ *13* กด *ส่งให้อนุมัติ*'],['somchai','กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง'],['wichai','ใบเพิ่งมาถึง กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง']],
@@ -59,11 +59,13 @@ function pane([u,path,zoom],order){
 function list(ol,k){DO[k].forEach(([u,x],j)=>{const li=el('li','',ol);li.style.setProperty('--c',WHO[u][2]);el('span','k',li).textContent=j+1
   const w=el('div','w2',li);el('b','',w).textContent=WHO[u][0]+': ';x.split('*').forEach((y,q)=>{el(q%2?'em':'span','',w).textContent=y})})}
 S.forEach((s,k)=>{const c=el('section','sc',document.getElementById('all'));el('h2','',c).textContent=`${k+1}. ${s[0]}`;list(el('ol','',c),k)})
+// the owner follows 10 scenes at most: a longer demo does not start
+const LONG=S.length>10||DO.some(d=>d.length>5)
 function show(){document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
- if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent='เดโมระบบแจ้งลา 7 ฉาก';t.children[1].textContent='อ่านก่อนเริ่มได้เลย ทุกฉากจะมีขั้นตอนเดียวกันนี้อยู่ด้านบน';prev.disabled=true;next.disabled=false;return}
+ if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent='เดโมระบบแจ้งลา 7 ฉาก';t.children[1].textContent='อ่านก่อนเริ่มได้เลย ทุกฉากจะมีขั้นตอนเดียวกันนี้อยู่ด้านบน';prev.disabled=true;next.disabled=LONG;if(LONG)t.children[0].textContent='ยาวเกินไป: ไม่เกิน 10 ฉาก ฉากละไม่เกิน 5 ขั้น';return}
  list(steps,i)
 for(const p of Object.values(made))p.classList.remove('on')
  S[i][2].forEach(pane);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i][0];t.children[1].textContent=S[i][1];prev.disabled=false;next.disabled=i===S.length-1}
 const [prev,n,t,next,steps]=['prev','n','t','next','steps'].map(x=>document.getElementById(x))
-prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;show()
+prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
 </script></body></html>
