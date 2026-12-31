@@ -39,7 +39,8 @@ real device photos with only the used ports circled, an overview picture, and a 
 Works for wiring and assembly, software setup, processes and concepts.
 
 [`skydive-demo-prep`](skydive-demo-prep/SKILL.md) prepares a demo that ChatGPT Skydive clicks through while people watch:
-a private copy with made-up data, labelled screens side by side, the steps written on the page, and a one-click starter.
+a private copy with made-up data, labelled screens side by side, the steps written on the page, a red box around every press
+before it happens, a check of the slides against the program, and a one-click starter.
 
 [`meeting-transcript`](meeting-transcript/SKILL.md) turns Plaud, Wispr Flow and backup recordings into
 timestamped transcripts with named speakers using free local models on a worker machine (script merge,

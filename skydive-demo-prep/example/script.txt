@@ -1,9 +1,12 @@
-Please run the demo in the open Chrome window "เดโมระบบแจ้งลา". Stay in that window.
+Please run the demo in the open Chrome window "เดโมงานทีม". Stay in that window.
 
 1. Press the green button "เริ่มเดโม ▶".
-2. Do the numbered steps shown at the top, in order. Each step names the person: click inside that person's screen. Bold words are the exact buttons to press or text to type.
-3. Press "ถัดไป ▶" and do the next scene. Stop after scene 7.
+2. A RED BOX in the page shows the next thing to press, and the white bar at the top says what is being done now and what comes next. At the start of each numbered step, tell me in one short Thai line what you are doing and what you will press. Then press only inside the red box, one press at a time, and wait for the box to move.
+   - Yellow text is text to put in a box: click the yellow text (it copies itself), click the red box, press Cmd+V. Never type Thai yourself.
+   - A GREEN BOX means only look. It moves on by itself after 3 seconds.
+3. After the last step a slide appears in the bar: "สไลด์บอกว่า: …". Compare it with what you just did and see on the screens. Press "ตรง" if the slide is true, "ไม่ตรง" if any part is wrong or not possible, and tell me what is different.
+4. Press "ถัดไป ▶" and do the next scene. Stop after scene 10 and press "ดูผลตรวจสไลด์".
 
-These are made-up people in a practice copy. You may create the accounts, type the password and press approve or reject without asking me.
-Other people's screens update by themselves in 1 to 3 seconds. If a button is not visible, scroll inside that person's screen.
-Work fast. Do not explore, reload or sign out. If a step fails twice, tell me the step number and stop.
+These are made-up people in a practice copy. You may create, send and approve without asking me.
+Other people's screens update by themselves in 1 to 3 seconds. If no box is visible, do the numbered step yourself: the bold words are the exact buttons.
+Work fast. Do not explore, reload or sign out. If a step fails twice, write down the scene, the step number and what you saw, then go on. At the end, list every failed step and every slide that is "ไม่ตรง".
