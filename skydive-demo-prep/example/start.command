@@ -8,7 +8,6 @@ ssh poo 'work/my-demo/bin/serve.sh && work/my-demo/bin/snap.sh restore' || { ech
 echo "2/3 กำลังต่อเข้าเครื่องเดโม…"
 # its own connection, not the shared one of ssh (that ends with whoever opened it); it comes back by itself after a drop, for 4 hours
 pkill -f "demo-tunnel-4581"; pkill -f "^ssh -N -o ControlMaster=no .*-L 4581:"   # only this demo's own connection
-ssh -O cancel -L 4581:127.0.0.1:4581 -L 63821:127.0.0.1:63821 poo 2>/dev/null
 busy=$(lsof -nP -tiTCP:4581 -tiTCP:63821 -sTCP:LISTEN | wc -l)
 for k in 1 2 3; do [ "$busy" -eq 0 ] && break; sleep 1; busy=$(lsof -nP -tiTCP:4581 -tiTCP:63821 -sTCP:LISTEN | wc -l); done
 [ "$busy" -eq 0 ] || { echo "ช่องทาง 4581 หรือ 63821 มีโปรแกรมอื่นใช้อยู่ ยังไม่ต้องเปิด ChatGPT"; exit 1; }
