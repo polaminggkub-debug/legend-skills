@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><title>เดโมระบบแจ้งลา</title><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>เดโมงานทีม</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1220;color:#e5edf7;font-family:"Sukhumvit Set","Noto Sans Thai",Thonburi,sans-serif}
 body{display:flex;flex-direction:column}
 #bar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:#111b2e}
@@ -16,56 +16,79 @@ button:disabled{opacity:.35;cursor:default}
 #steps li,.sc li{display:flex;gap:8px;align-items:flex-start}
 #steps li{flex:1 1 0;min-width:0;background:#fff;color:#0f172a;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.4}
 .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
-.w2 b{color:var(--c)}.w2 em{font-style:normal;font-weight:700}
-#all{flex:1;overflow:auto;padding:14px;display:none;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
-.sc{background:#fff;color:#0f172a;border-radius:12px;padding:12px 14px}.sc h2{margin:0 0 8px;font-size:17px;line-height:1.35;color:#1e3a8a}
-.sc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.4}.sc .k{width:21px;height:21px;font-size:12.5px}
+.w2 b{color:var(--c)}.cp{font-size:inherit;padding:1px 8px;border-radius:6px;background:#fde047;color:#111;border:2px solid #ca8a04;line-height:1.35;text-align:left}.cp::after{content:' ⧉'}.cp.ok{background:#bbf7d0;border-color:#15803d}.cp.ok::after{content:' ✓ คัดลอกแล้ว'}.w2 em{font-style:normal;font-weight:700}
+#all{flex:1;overflow:auto;padding:8px;display:none;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.sc{background:#fff;color:#0f172a;border-radius:12px;padding:8px 12px}.sc h2{margin:0 0 6px;font-size:17px;line-height:1.35;color:#1e3a8a}
+.sc ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px;line-height:1.4}.sc .k{width:21px;height:21px;font-size:12.5px}
 body.cover #all{display:grid}body.cover #steps,body.cover #panes{display:none}
 iframe{border:0;position:absolute;inset:0;transform-origin:0 0}
+.gh{grid-column:1/-1;display:flex;align-items:center;gap:10px;background:var(--g);color:#fff;border-radius:10px;padding:8px 14px;font-size:15px}
+.gh b{font-size:20px}.gh em{margin-left:auto;font-style:normal;font-weight:700}.sc{border-top:5px solid var(--g);cursor:pointer}.sc h2{color:var(--g)}.sc:hover,.sc:focus-visible{outline:3px solid #93c5fd}
+.h i{font-style:normal;font-weight:700;font-size:15px;background:#fff;color:var(--c);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;flex:none;align-self:center}.h i:first-of-type{margin-left:auto}.nw{white-space:nowrap}
+#gs{display:none;gap:8px}body.cover #gs{display:none}.gh{display:none!important}#gs button{background:var(--g);color:#fff;font-size:15px;padding:9px 12px;white-space:nowrap}
+#lv{display:none;background:var(--g);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:700;white-space:nowrap}body:not(.cover) #lv{display:block}
+#steps li{opacity:.5;border:3px solid transparent;padding:6px 8px;cursor:pointer}#steps li.now{opacity:1;border-color:#e11d48;box-shadow:0 0 0 3px #fecdd3}#steps li.did{opacity:.72;background:#dcfce7}#steps li.did .k{background:#15803d;font-size:0}#steps li.did .k::after{content:'✓';font-size:15px}
+.cp.now{outline:4px solid #e11d48;outline-offset:2px}
+#now{display:flex;gap:14px;align-items:center;margin:8px 8px 0;background:#fff;color:#0f172a;border-radius:10px;padding:7px 14px;font-size:18px;line-height:1.35;border-left:10px solid var(--c,#e11d48);min-height:44px}body.cover #now{display:none}
+#now b{color:var(--c,#0f172a)}#now .a{flex:1 1 0;min-width:0}#now .d{flex:1 1 0;min-width:0;color:#be123c;font-weight:700}#now small{display:block;font-size:13px;color:#475569;font-weight:400}
+#now img{height:150px;border:2px solid #334155;border-radius:6px;cursor:zoom-in}#now.ck{border-color:#334155}#now.ck p{margin:0 0 8px;font-size:21px;font-weight:700}#now.ck input{display:block;margin-top:8px;font-size:18px;padding:8px 12px;width:min(520px,90%);border:3px solid #be123c;border-radius:8px}#now.ck button{font-size:18px;padding:9px 20px;margin-right:10px;color:#fff}.y{background:#15803d}.x{background:#be123c}.g{background:#334155;color:#fff}
+body.ck #steps{display:none}#now.ask{animation:pu 0.4s 3}#next.go{animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 0 7px #22c55e66}}
+#big{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;cursor:zoom-out}#big.on{display:grid}#big img{max-width:96vw;max-height:94vh}
+#sum{position:fixed;inset:0;background:#0b1220ee;display:none;z-index:8;padding:30px;overflow:auto}#sum.on{display:block}#sum>div{max-width:1100px;margin:auto;background:#fff;color:#0f172a;border-radius:14px;padding:20px 26px;font-size:17px;line-height:1.5}#sum h2{margin:0 0 10px;font-size:28px}#sum li.no{color:#be123c;font-weight:700}#sum li.un{color:#b45309}
 </style></head><body>
-<div id="bar"><button id="prev">◀ กลับ</button><div id="n"></div><div id="t"><b></b><span></span></div><button id="next">ถัดไป ▶</button></div><ol id="steps"></ol><div id="all"></div><div id="panes"></div>
-<script>
-const WHO={
- admin:['อรทัย','ผู้ดูแลระบบ','#475569'],wanna:['วรรณา','ฝ่ายบุคคล (HR)','#0f766e'],wichai:['วิชัย','ผู้จัดการโรงงาน · อนุมัติขั้น 2','#6d28d9'],
- somchai:['สมชาย','ผู้จัดการแผนกผลิต · อนุมัติขั้น 1','#a21caf'],suda:['สุดา','ผู้จัดการแผนก QC · คนละแผนก','#b45309'],
- anan:['อนันต์','หัวหน้าไลน์ผลิต · คนแจ้งลา','#1d4ed8'],boonmee:['บุญมี','พนักงานผลิต · คนที่ลา','#be123c']}
-// [person, path, zoom, key?]  path '@login' = the real sign-in page (typed by hand)
-const Q='/hr/leave/approve',S=[
- ['สร้างบัญชีให้พนักงานใหม่ 2 คน','ผู้ดูแลระบบสร้างบัญชีให้ อนันต์ (หัวหน้าไลน์) และ บุญมี (พนักงาน)',[['admin','/settings/users',.8]]],
- ['วางคนลงผัง ใบลาจะเดินตามผังนี้เอง','แผนกผลิตอนุมัติ 2 ขั้น คือ สมชาย แล้วไป วิชัย · แผนก QC อนุมัติขั้นเดียว คือ สุดา',[['wanna','/hr/teams',.8]]],
- ['พนักงานใหม่เข้าใช้งานครั้งแรก','คนละบทบาท เห็นไม่เหมือนกัน: หัวหน้าไลน์แจ้งลาได้ พนักงานดูได้อย่างเดียว',[['anan','@login',.9],['boonmee','@login',.9]]],
- ['แจ้งลา แล้วขึ้นไปทีละขั้น','อนันต์แจ้งลาแทนบุญมี · สมชายอนุมัติก่อน แล้วจึงถึงวิชัย',[['anan','/hr/leave?tab=file',.9],['somchai',Q,.9],['wichai',Q,.9]]],
- ['HR ปิดใบลา และแผนกอื่นมองไม่เห็น','HR ปิดขั้นสุดท้าย · สุดาเห็นเฉพาะใบลาของแผนกตัวเอง',[['anan','/hr/leave?tab=file',.9],['wanna','/hr/leave?tab=inbox',.9],['suda',Q,.9]]],
- ['ผู้จัดการไม่อนุมัติ พร้อมเหตุผล','ใบหยุดทันที ไม่ไปรบกวนวิชัย และคนแจ้งเห็นเหตุผล',[['anan','/hr/leave?tab=file',.9],['somchai',Q,.9],['wichai',Q,.9]]],
- ['ปฏิทินใครหยุด','HR เห็นทั้งโรงงานในหน้าเดียว',[['wanna','/hr/leave?tab=calendar',.8]]]]
-// what to press, scene by scene: [person, text]. *word* = the exact label on the screen. The owner and Skydive read the same lines.
-const DO=[
- [['admin','กด *เพิ่มผู้ใช้* มุมขวาบน'],['admin','ช่อง *พนักงานใน Attendance* เลือก *1002 อนันต์ ขยันงาน*'],['admin','Username *anan* รหัสผ่าน *DEMO_PASSWORD*'],['admin','แถว *HR · เวลาทำงาน* กด *ใช้งาน*'],['admin','กด *เพิ่มผู้ใช้* มุมขวาล่าง แล้วทำข้อ 1–5 อีกครั้ง: *1001 บุญมี ใจดี* Username *boonmee*']],
- [['wanna','กดชื่อ *สมชาย ผู้จัดการแผนกผลิต*'],['wanna','กด *+ เพิ่มหัวหน้าไลน์ใต้คนนี้* เลือก *อนันต์ ขยันงาน* กด *เพิ่มตรงนี้*'],['wanna','กด *เพิ่มคนเข้าผัง* เลือก *พนักงาน — สีเทา*'],['wanna','กดชื่อ *อนันต์ ขยันงาน* เลือก *บุญมี ใจดี* กด *เพิ่มตรงนี้*']],
- [['anan','Username *anan* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['boonmee','Username *boonmee* รหัสผ่าน *DEMO_PASSWORD* กด *เข้าสู่ระบบ*'],['anan','กดรูปคนสีม่วงที่แถบซ้าย: มีแท็บแจ้งลา'],['boonmee','กดรูปคนสีม่วงที่แถบซ้าย: ไม่มีแท็บแจ้งลา']],
- [['anan','กด *บุญมี ใจดี* แล้วกด *ลากิจ*'],['anan','เลื่อนปฏิทินไป *1/2027* กดวันที่ *12* และ *13* กด *ส่งให้อนุมัติ*'],['somchai','กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง'],['wichai','ใบเพิ่งมาถึง กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง']],
- [['wanna','ใบของ *บุญมี ใจดี* กด *ปิดคำขอลา ลงตารางวันลา* แล้วกดปุ่มสีน้ำเงินชื่อเดียวกัน'],['anan','กดกระดิ่ง ดูข้อความ แล้วกดกระดิ่งอีกครั้งเพื่อปิด'],['wanna','ชี้ใบของ *มานพ ตั้งใจ*: ปุ่มเป็นสีเทา เพราะยังไม่มีใบแพทย์'],['suda','ไม่เห็นใบของบุญมี ใบของ *กานดา ละเอียด* กด *อนุมัติ* แล้วกด *อนุมัติ* สีน้ำเงินด้านล่าง']],
- [['anan','กด *บุญมี ใจดี* แล้วกด *พักร้อน*'],['anan','ปฏิทิน *1/2027* กดวันที่ *20* กด *ส่งให้อนุมัติ*'],['somchai','กด *ไม่อนุมัติ* พิมพ์เหตุผล *วันนั้นงานเร่ง* แล้วกด *ไม่อนุมัติ* สีแดงด้านล่าง'],['anan','กดกระดิ่ง ดูเหตุผล · วิชัยไม่ได้รับใบนี้']],
- [['wanna','กดลูกศร *›* ข้างชื่อเดือน ไปที่ *มกราคม 2027*'],['wanna','แถว *PRODUCTION* กดเลข *1* สีเขียวใต้วันที่ *12* จะเห็นชื่อคนที่หยุด'],['wanna','จบการสาธิต']]]
+<div id="bar"><button id="prev">◀ กลับ</button><div id="n"></div><div id="lv"></div><div id="t"><b></b><span></span></div><div id="gs"></div><button id="next">ถัดไป ▶</button></div><ol id="steps"></ol><div id="now"></div><div id="all"></div><div id="panes"></div><div id="big"></div><div id="sum"></div>
+<script src="scenes.js?v=2"></script><script>
 const el=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;p?.append(e);return e},made={},box=document.getElementById('panes')
 let i=0
-function pane([u,path,zoom],order){
- const k=u+path+(u==='anan'?i:''); let p=made[k]
- if(!p){p=made[k]=el('div','p',box);p.style.setProperty('--c',WHO[u][2]);const h=el('div','h',p);el('b','',h).textContent=WHO[u][0];el('span','',h).textContent=WHO[u][1]
+function pane([u,path,zoom=S[i].p.length>2?.6:S[i].p.length>1?.8:1],order){
+ const k=u+path+i; let p=made[k]
+ if(!p){p=made[k]=el('div','p',box);p.dataset.u=u;p.style.setProperty('--c',WHO[u][2]);const h=el('div','h',p);el('b','',h).textContent=WHO[u][0];el('span','',h).textContent=WHO[u][1];S[i].do.forEach(([v],q)=>{if(v===u)el('i','',h).textContent=q+1})
   const w=el('div','w',p),f=el('iframe','',w);f.title=WHO[u][0];f.allow='clipboard-read;clipboard-write'
   f.style.cssText=`width:${100/zoom}%;height:${100/zoom}%;transform:scale(${zoom})`
   const o=`http://${u}.localhost:${location.port}`;f.src=path==='@login'?o+'/login':`${o}/demo-enter.html?u=${u}&next=${encodeURIComponent(path)}`}
- p.style.order=order;p.classList.add('on')}
-function list(ol,k){DO[k].forEach(([u,x],j)=>{const li=el('li','',ol);li.style.setProperty('--c',WHO[u][2]);el('span','k',li).textContent=j+1
-  const w=el('div','w2',li);el('b','',w).textContent=WHO[u][0]+': ';x.split('*').forEach((y,q)=>{el(q%2?'em':'span','',w).textContent=y})})}
-S.forEach((s,k)=>{const c=el('section','sc',document.getElementById('all'));el('h2','',c).textContent=`${k+1}. ${s[0]}`;list(el('ol','',c),k)})
-// the owner follows 10 scenes at most: a longer demo does not start
-const LONG=S.length>10||DO.some(d=>d.length>5)
-function show(){document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
- if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent='เดโมระบบแจ้งลา 7 ฉาก';t.children[1].textContent='อ่านก่อนเริ่มได้เลย ทุกฉากจะมีขั้นตอนเดียวกันนี้อยู่ด้านบน';prev.disabled=true;next.disabled=LONG;if(LONG)t.children[0].textContent='ยาวเกินไป: ไม่เกิน 10 ฉาก ฉากละไม่เกิน 5 ขั้น';return}
+ p.style.order=order;p.classList.add('on');p.at??=Date.now()}
+function list(ol,k){S[k].do.forEach(([u,x],j)=>{const li=el('li','',ol);li.style.setProperty('--c',WHO[u][2]);el('span','k',li).textContent=j+1
+  const w=el('div','w2',li);el('b','',w).textContent=WHO[u][0]+': ';x.split(/(\*[^*]+\*|=[^=]+=)/).forEach(y=>{const m=y[0];if(m==='*')el('em',y.length<21?'nw':'',w).textContent=y.slice(1,-1);else if(m==='='){const c=el('button','cp',w),v=y.slice(1,-1);c.textContent=v;c.title='กดเพื่อคัดลอก';c.onclick=async e=>{e.stopPropagation();await navigator.clipboard.writeText(v);document.querySelectorAll('.cp.ok').forEach(o=>o.classList.remove('ok'));c.classList.add('ok')}}else el('span','',w).textContent=y})})}
+let g0=0;S.forEach((s,k)=>{const A=document.getElementById('all');if(s.g!==g0){g0=s.g;const h=el('div','gh',A);h.style.setProperty('--g',G[g0][2]);const j=el('button','',document.getElementById('gs'));j.style.setProperty('--g',G[g0][2]);j.textContent=G[g0][0];j.onclick=()=>h.scrollIntoView({behavior:'smooth'});el('b','',h).textContent=G[g0][0];el('span','',h).textContent=G[g0][1];el('em','',h).textContent=S.filter(x=>x.g===g0).length+' ฉาก'}
+ const c=el('section','sc',A);c.style.setProperty('--g',G[s.g][2]);c.tabIndex=0;c.onclick=()=>{i=k;show()};c.onkeydown=e=>{if(e.key==='Enter')c.onclick()};el('h2','',c).textContent=`ฉาก ${k+1} · ${G[s.g][0]}: ${s.t}`;list(el('ol','',c),k)})
+// people follow 10 scenes at most: a longer demo does not start
+const LONG=S.length>10||S.some(s=>s.do.length>6)
+// ---- the guide: which step is being done, what is pressed next, and the slide claims after the last step
+let st=0,tg=0,ck=0,since=0,found=1
+const nowBox=document.getElementById('now'),big=document.getElementById('big'),sum=document.getElementById('sum')
+const memo=()=>{try{return JSON.parse(localStorage.getItem('slides')||'{}')}catch{return{}}},keep=o=>localStorage.setItem('slides',JSON.stringify(o))
+const words=t=>t.say&&!t.b?t.say:t.say||(t.paste?'วางตรงนี้: '+t.paste:t.see?'ดูตรงนี้: '+t.see:'กด '+t.b)
+const step=()=>S[i]?.do[st],target=()=>step()?.[3]?.[tg]
+function point(){const t=target();for(const p of Object.values(made)){const f=p.querySelector('iframe'),mine=p.classList.contains('on')&&t&&p.dataset.u===step()[0];f.contentWindow?.postMessage({goto:{t:mine&&Date.now()-since>(t.wait||0)?{...t,id:[i,st,tg].join('.'),say:words(t)}:null}},'*')}}
+function paint(){if(i<0)return;[...steps.children].forEach((li,j)=>{li.classList.toggle('now',j===st);li.classList.toggle('did',j<st)})
+ const t=target();document.querySelectorAll('.cp.now').forEach(e=>e.classList.remove('now'));if(t?.paste)[...(steps.children[st]?.querySelectorAll('.cp')||[])].find(e=>e.textContent===t.paste)?.classList.add('now')
+ const checks=st>=S[i].do.length;document.body.classList.toggle('ck',checks);nowBox.className=checks?'ck':'';nowBox.replaceChildren()
+ next.classList.toggle('go',checks&&ck>=(S[i].c||[]).length)
+ if(!checks){const [u,,why]=step();nowBox.style.setProperty('--c',WHO[u][2]);const a=el('div','a',nowBox);el('small','',a).textContent=`ตอนนี้กำลังทำ · ขั้น ${st+1} จาก ${S[i].do.length}`;el('b','',a).textContent=WHO[u][0]+': ';el('span','',a).textContent=why
+  const d=el('div','d',nowBox);el('small','',d).textContent=t?.see?'ดูในกรอบสีเขียว':'ต่อไปกดในกรอบสีแดง';el('span','',d).textContent=(t?.paste?'กดข้อความสีเหลืองเพื่อคัดลอก แล้ววางในช่อง: '+t.paste:words(t||{b:''}))+(found?'':' · ยังไม่เห็น เลื่อนหาในจอของ'+WHO[u][0]);return}
+ const c=(S[i].c||[])[ck];nowBox.style.removeProperty('--c')
+ if(!c){const a=el('div','a',nowBox);el('p','',a).textContent=i===S.length-1?'ครบทุกฉากแล้ว':'จบฉากนี้แล้ว กด “ถัดไป”';if(i===S.length-1){const g=el('button','g',a);g.textContent='ดูผลตรวจสไลด์';g.onclick=result}return}
+ const im=el('img','',nowBox);im.src='slides/'+c[0]+'.jpg';im.alt='';im.onerror=()=>im.remove();im.onclick=()=>{big.replaceChildren();el('img','',big).src=im.src;big.classList.add('on')}
+ const a=el('div','a',nowBox);el('small','',a).textContent=`ตรวจสไลด์ ${ck+1} จาก ${S[i].c.length} · สิ่งที่เพิ่งเห็นบนจอ ตรงกับสไลด์นี้ไหม (กดรูปเพื่อขยาย)`;el('p','',a).textContent='สไลด์บอกว่า: '+c[1]
+ const put=v=>{const o=memo();o[(i+1)+'.'+(ck+1)]=v;keep(o);ck++;paint()}
+ for(const [k,w,v] of [['y','ตรง',1],['x','ไม่ตรง',0],['g','ยังไม่ได้เห็น',2]]){const q=el('button',k,a);q.textContent=w;q.onclick=()=>{if(v)return put(v);if(a.querySelector('input'))return;const f=el('input','',a);f.placeholder='ต่างตรงไหน พิมพ์สั้น ๆ แล้วกด Enter';f.onkeydown=e=>{if(e.key==='Enter')put([f.value.trim()])};f.focus()}}}
+function result(){const o=memo(),d=el('div');sum.replaceChildren(d);const kind=v=>v===1?1:Array.isArray(v)?0:2,all=S.flatMap((s,k)=>(s.c||[]).map((c,j)=>[k+1,c[1],o[(k+1)+'.'+(j+1)]])),count=k=>all.filter(x=>kind(x[2])===k).length
+ el('h2','',d).textContent=`ผลตรวจสไลด์: ตรง ${count(1)} · ไม่ตรง ${count(0)} · ยังไม่ได้ตรวจ ${count(2)}`
+ const l=el('ol','',d);for(const [k,w,v] of all)el('li',['no','','un'][kind(v)],l).textContent=`ฉาก ${k}: ${w} — ${kind(v)===1?'ตรง':kind(v)===2?'ยังไม่ได้ตรวจ':'ไม่ตรง'+(v[0]?': '+v[0]:'')}`
+ if(NOT.length){el('b','',d).textContent='อยู่ในสไลด์ แต่เดโมนี้ไม่ได้ลอง';const u=el('ul','',d);NOT.forEach(x=>el('li','un',u).textContent=x)}
+ const g=el('button','g',d);g.textContent='ปิด';g.onclick=()=>sum.classList.remove('on');sum.classList.add('on')}
+big.onclick=()=>big.classList.remove('on')
+function jump(j){st=j;tg=0;ck=0;since=Date.now();found=1;paint();point()}
+// a person's screen that stays empty for 12 seconds is opened again by itself, three times at most
+addEventListener('message',e=>{if(e.data?.alive)for(const p of Object.values(made))if(p.querySelector('iframe').contentWindow===e.source)p.alive=1})
+setInterval(()=>{for(const p of Object.values(made)){if(p.alive||!p.classList.contains('on')||Date.now()-p.at<12000||p.again>=3)continue;p.again=(p.again||0)+1;p.at=Date.now();const f=p.querySelector('iframe');console.log('opened again',p.dataset.u);f.src=f.src}},1000)
+addEventListener('message',e=>{const m=e.data;if(!m?.guide||m.id!==[i,st,tg].join('.'))return;if(m.done){tg++;if(tg>=(step()[3]||[]).length){st++;tg=0}since=Date.now();found=1;paint();point()}else{const f=m.found||Date.now()-since<5000?1:0;if(f!==found){found=f;paint()}}})
+setInterval(()=>{if(i>=0)point()},300)
+function show(){if(i<0)localStorage.removeItem('slides');document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
+ document.body.classList.remove('ck');if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent=`เดโมงานทีม ${S.length} ฉาก`;t.children[1].textContent='กรอบสีแดง = กดตรงนี้ · กรอบสีเขียว = ดูตรงนี้ · สีเหลือง = กดเพื่อคัดลอก แล้วกด Cmd+V ในช่อง · จบฉากแล้วตรวจสไลด์';prev.disabled=true;next.disabled=LONG;if(LONG)t.children[0].textContent='ยาวเกินไป: ไม่เกิน 10 ฉาก ฉากละไม่เกิน 6 ขั้น';return}
  list(steps,i)
 for(const p of Object.values(made))p.classList.remove('on')
- S[i][2].forEach(pane);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i][0];t.children[1].textContent=S[i][1];prev.disabled=false;next.disabled=i===S.length-1}
-const [prev,n,t,next,steps]=['prev','n','t','next','steps'].map(x=>document.getElementById(x))
-prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
+ S[i].p.forEach(pane);lv.textContent=G[S[i].g][0]+' · '+G[S[i].g][1];lv.style.setProperty('--g',G[S[i].g][2]);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i].t;t.children[1].textContent=S[i].s;prev.disabled=false;next.disabled=i===S.length-1;[...steps.children].forEach((li,j)=>li.onclick=()=>{if(j!==st)jump(j)});jump(0)}
+const [prev,n,t,next,steps,lv]=['prev','n','t','next','steps','lv'].map(x=>document.getElementById(x))
+prev.onclick=()=>{i--;show()};next.onclick=()=>{if(document.body.classList.contains('ck')&&ck<(S[i].c||[]).length){nowBox.classList.remove('ask');void nowBox.offsetWidth;nowBox.classList.add('ask');return}i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
 </script></body></html>

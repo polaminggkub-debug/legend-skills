@@ -1,15 +1,15 @@
 #!/bin/bash
-# Puts the leave demo back to its start, opens it, and copies ChatGPT's instructions.
+# Puts the demo back to its start, opens it, and copies ChatGPT's instructions.
 cd "$(dirname "$0")" || exit 1
-P="$HOME/Library/Caches/leave-demo"; URL="http://stage.localhost:4581/stage.html"
+P="$HOME/Library/Caches/my-demo"; URL="http://stage.localhost:4581/stage.html"
 echo "1/3 กำลังตั้งข้อมูลกลับจุดเริ่ม (ประมาณ 20 วินาที)…"
 pkill -f "user-data-dir=$P" ; rm -rf "$P"; mkdir -p "$P/Default"
-ssh poo 'work/leave-demo/bin/serve.sh && work/leave-demo/bin/snap.sh restore' || { echo "ตั้งข้อมูลไม่สำเร็จ ยังไม่ต้องเปิด ChatGPT"; exit 1; }
+ssh poo 'work/my-demo/bin/serve.sh && work/my-demo/bin/snap.sh restore' || { echo "ตั้งข้อมูลไม่สำเร็จ ยังไม่ต้องเปิด ChatGPT"; exit 1; }
 echo "2/3 กำลังต่อเข้าเครื่องเดโม…"
 curl -s -o /dev/null -m 3 "$URL" || ssh -fN -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 4581:127.0.0.1:4581 -L 63821:127.0.0.1:63821 poo
 curl -fs -o /dev/null -m 5 "$URL" && curl -s -o /dev/null -m 5 "http://[::1]:63821/auth/v1/health" || { echo "ต่อไม่สำเร็จ ยังไม่ต้องเปิด ChatGPT"; exit 1; }
 # a clean Chrome of its own: no saved passwords, no pop-ups
 echo '{"credentials_enable_service":false,"profile":{"password_manager_enabled":false,"password_manager_leak_detection":false},"translate":{"enabled":false}}' > "$P/Default/Preferences"
-pbcopy < "คำสั่งให้ ChatGPT.txt"
+pbcopy < script.txt
 open -na "Google Chrome" --args --user-data-dir="$P" --no-first-run --no-default-browser-check --disable-features=Translate --window-position=0,0 --window-size=1440,900 --app="$URL"
 echo "3/3 พร้อมแล้ว: เปิด Skydive, กด Cmd+D เป็นโหมดพิมพ์, กด Cmd+V แล้ว Enter"
