@@ -68,6 +68,8 @@
   })
   function look() {
     if (!cur) return
+    // the job it asks to open is open already: go on, never put the red box on a title nobody can press
+    if (cur.b && !cur.last && clean(dialog()?.querySelector(".app-dialog-title")?.textContent) === clean(cur.b)) return done()
     el = find(cur)
     if (el) {
       if (!open(el)) { if (Date.now() - (scrolled || 0) > 900) { scrolled = Date.now(); el.scrollIntoView({ block: 'center', inline: 'nearest' }) } if (!open(el)) { const e = el; el = null; draw(); el = e; return tell({ found: 0 }) } }
