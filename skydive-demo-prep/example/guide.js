@@ -3,7 +3,8 @@
 // 2. Keep this frame's own history. Frames of one page share one browser history, so "back" in one person's screen
 //    would otherwise move another person's screen.
 // Targets (from scenes.js): {b:'label'} press · {b,last:1} the lowest one · {b,any:1} the label is part of the text ·
-// {css:'…',say:'…'} press by selector · {paste:'text',css:'…'} a box to fill · {see:'text'} only look at it
+// {css:'…',say:'…'} press by selector · {paste:'text',css:'…'} a box to fill · {see:'text'} only look at it ·
+// {see,css,job:'name'} look only when the open job has this name: a status of another job never gets the green box
 (() => {
   if (window.top === window || window.__guide) return
   window.__guide = true
@@ -19,7 +20,7 @@
   const shown = e => { const r = e.getBoundingClientRect(); return r.width > 3 && r.height > 3 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[aria-hidden=true][inert],.sr-only') }
   const dialog = () => [...document.querySelectorAll('[role=dialog]')].filter(shown).pop()
   function byText(root, want, t) {
-    const hit = s => t.any || t.see ? clean(s).includes(want) : clean(s) === want
+    const hit = s => (t.any || t.see) && !t.job ? clean(s).includes(want) : clean(s) === want // a status must be the whole word: "1/2 done" is not "done"
     let l = t.see ? [] : [...root.querySelectorAll(CLICK)].filter(e => !e.disabled && hit(e.textContent) && shown(e))
     if (!l.length) {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
@@ -30,6 +31,7 @@
   }
   function find(t) {
     const d = dialog()
+    if (t.job && !clean(d?.querySelector('.app-dialog-title')?.textContent).includes(t.job)) return
     for (const root of d && !t.page ? [d, document] : [document]) {
       const e = t.css ? (l => { const e = t.last ? l[l.length - 1] : l[0]; return e && t.see ? byText(e, clean(t.see), t) : e })([...root.querySelectorAll(t.css)].filter(e => shown(e) && (!t.has || e.textContent.includes(t.has)))) : byText(root, clean(t.b || t.see), t)
       if (e) return e

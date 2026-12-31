@@ -54,7 +54,7 @@ let g0=0;S.forEach((s,k)=>{const A=document.getElementById('all');if(s.g!==g0){g
 // people follow 10 scenes at most: a longer demo does not start
 const LONG=S.length>10||S.some(s=>s.do.length>6)
 // ---- the guide: which step is being done, what is pressed next, and the slide claims after the last step
-let st=0,tg=0,ck=0,since=0,found=1
+let st=0,tg=0,ck=0,since=0,found=1,seenAt=0,late=0 // late: no box for 10 seconds, so the page offers a way on
 const nowBox=document.getElementById('now'),big=document.getElementById('big'),sum=document.getElementById('sum')
 const memo=()=>{try{return JSON.parse(localStorage.getItem('slides')||'{}')}catch{return{}}},keep=o=>localStorage.setItem('slides',JSON.stringify(o))
 const words=t=>t.say&&!t.b?t.say:t.say||(t.paste?'วางตรงนี้: '+t.paste:t.see?'ดูตรงนี้: '+t.see:'กด '+t.b)
@@ -63,32 +63,38 @@ function point(){const t=target();for(const p of Object.values(made)){const f=p.
 function paint(){if(i<0)return;[...steps.children].forEach((li,j)=>{li.classList.toggle('now',j===st);li.classList.toggle('did',j<st)})
  const t=target();document.querySelectorAll('.cp.now').forEach(e=>e.classList.remove('now'));if(t?.paste)[...(steps.children[st]?.querySelectorAll('.cp')||[])].find(e=>e.textContent===t.paste)?.classList.add('now')
  const checks=st>=S[i].do.length;document.body.classList.toggle('ck',checks);nowBox.className=checks?'ck':'';nowBox.replaceChildren()
- next.classList.toggle('go',checks&&ck>=(S[i].c||[]).length)
+ next.classList.toggle('go',checks&&ck>=(S[i].c||[]).length);next.disabled=checks&&i===S.length-1
  if(!checks){const [u,,why]=step();nowBox.style.setProperty('--c',WHO[u][2]);const a=el('div','a',nowBox);el('small','',a).textContent=`ตอนนี้กำลังทำ · ขั้น ${st+1} จาก ${S[i].do.length}`;el('b','',a).textContent=WHO[u][0]+': ';el('span','',a).textContent=why
-  const d=el('div','d',nowBox);el('small','',d).textContent=t?.see?'ดูในกรอบสีเขียว':'ต่อไปกดในกรอบสีแดง';el('span','',d).textContent=(t?.paste?'กดข้อความสีเหลืองเพื่อคัดลอก แล้ววางในช่อง: '+t.paste:words(t||{b:''}))+(found?'':' · ยังไม่เห็น เลื่อนหาในจอของ'+WHO[u][0]);return}
+  const d=el('div','d',nowBox);el('small','',d).textContent=t?.see?'ดูในกรอบสีเขียว':'ต่อไปกดในกรอบสีแดง';el('span','',d).textContent=(t?.paste?'กดข้อความสีเหลืองเพื่อคัดลอก แล้ววางในช่อง: '+t.paste:words(t||{b:''}))+(found?'':' · ยังไม่เห็น เลื่อนหาในจอของ'+WHO[u][0])
+  if(late){const g=el('button','x',nowBox);g.id='miss';g.textContent=t?.see?'ไม่พบผลนี้ ไปต่อ':'ไม่เห็นกรอบ ไปต่อ';g.onclick=()=>{note(st,t?.see?'ไม่พบ “'+t.see+'”':'ไม่เห็นกรอบ “'+words(t||{b:''})+'”');on()}}return}
  const c=(S[i].c||[])[ck];nowBox.style.removeProperty('--c')
  if(!c){const a=el('div','a',nowBox);el('p','',a).textContent=i===S.length-1?'ครบทุกฉากแล้ว':'จบฉากนี้แล้ว กด “ถัดไป”';if(i===S.length-1){const g=el('button','g',a);g.textContent='ดูผลตรวจสไลด์';g.onclick=result}return}
  const im=el('img','',nowBox);im.src='slides/'+c[0]+'.jpg';im.alt='';im.onerror=()=>im.remove();im.onclick=()=>{big.replaceChildren();el('img','',big).src=im.src;big.classList.add('on')}
  const a=el('div','a',nowBox);el('small','',a).textContent=`ตรวจสไลด์ ${ck+1} จาก ${S[i].c.length} · สิ่งที่เพิ่งเห็นบนจอ ตรงกับสไลด์นี้ไหม (กดรูปเพื่อขยาย)`;el('p','',a).textContent='สไลด์บอกว่า: '+c[1]
  const put=v=>{const o=memo();o[(i+1)+'.'+(ck+1)]=v;keep(o);ck++;paint()}
- for(const [k,w,v] of [['y','ตรง',1],['x','ไม่ตรง',0],['g','ยังไม่ได้เห็น',2]]){const q=el('button',k,a);q.textContent=w;q.onclick=()=>{if(v)return put(v);if(a.querySelector('input'))return;const f=el('input','',a);f.placeholder='ต่างตรงไหน พิมพ์สั้น ๆ แล้วกด Enter';f.onkeydown=e=>{if(e.key==='Enter')put([f.value.trim()])};f.focus()}}}
+ for(const [k,w,v] of [['y','ตรง',1],['x','ไม่ตรง',0],['g','ยังไม่ได้เห็น',2]]){const q=el('button',k,a);q.textContent=w;q.onclick=()=>{if(v)return put(v);if(a.querySelector('input'))return;const f=el('input','',a);f.placeholder='ต่างตรงไหน พิมพ์สั้น ๆ แล้วกด Enter';f.onkeydown=e=>{if(e.key!=='Enter')return;if(f.value.trim())put([f.value.trim()]);else{f.placeholder='ต้องพิมพ์ก่อนว่าต่างตรงไหน';nowBox.classList.remove('ask');void nowBox.offsetWidth;nowBox.classList.add('ask')}};f.focus()}}}
 function result(){const o=memo(),d=el('div');sum.replaceChildren(d);const kind=v=>v===1?1:Array.isArray(v)?0:2,all=S.flatMap((s,k)=>(s.c||[]).map((c,j)=>[k+1,c[1],o[(k+1)+'.'+(j+1)]])),count=k=>all.filter(x=>kind(x[2])===k).length
  el('h2','',d).textContent=`ผลตรวจสไลด์: ตรง ${count(1)} · ไม่ตรง ${count(0)} · ยังไม่ได้ตรวจ ${count(2)}`
  const l=el('ol','',d);for(const [k,w,v] of all)el('li',['no','','un'][kind(v)],l).textContent=`ฉาก ${k}: ${w} — ${kind(v)===1?'ตรง':kind(v)===2?'ยังไม่ได้ตรวจ':'ไม่ตรง'+(v[0]?': '+v[0]:'')}`
+ el('b','',d).textContent=o.miss?.length?'ขั้นที่ไม่เป็นไปตามที่เขียน':'ทุกขั้นที่ทำ เห็นผลตามที่เขียน';if(o.miss?.length){const u=el('ul','',d);o.miss.forEach(x=>el('li','no',u).textContent=x)}el('br','',d)
  if(NOT.length){el('b','',d).textContent='อยู่ในสไลด์ แต่เดโมนี้ไม่ได้ลอง';const u=el('ul','',d);NOT.forEach(x=>el('li','un',u).textContent=x)}
  const g=el('button','g',d);g.textContent='ปิด';g.onclick=()=>sum.classList.remove('on');sum.classList.add('on')}
 big.onclick=()=>big.classList.remove('on')
-function jump(j){st=j;tg=0;ck=0;since=Date.now();found=1;paint();point()}
+// what did not go as the step says: kept for the result page
+function note(j,x){const o=memo();(o.miss??=[]).push(`ฉาก ${i+1} ขั้น ${j+1}: ${x}`);keep(o)}
+function on(){tg++;if(tg>=(step()[3]||[]).length){st++;tg=0}fresh()}
+function fresh(){since=seenAt=Date.now();found=1;late=0;paint();point()}
+function jump(j){st=j;tg=0;ck=0;fresh()}
 // a person's screen that stays empty for 12 seconds is opened again by itself, three times at most
 addEventListener('message',e=>{if(e.data?.alive)for(const p of Object.values(made))if(p.querySelector('iframe').contentWindow===e.source)p.alive=1})
 setInterval(()=>{for(const p of Object.values(made)){if(p.alive||!p.classList.contains('on')||Date.now()-p.at<12000||p.again>=3)continue;p.again=(p.again||0)+1;p.at=Date.now();const f=p.querySelector('iframe');console.log('opened again',p.dataset.u);f.src=f.src}},1000)
-addEventListener('message',e=>{const m=e.data;if(!m?.guide||m.id!==[i,st,tg].join('.'))return;if(m.done){tg++;if(tg>=(step()[3]||[]).length){st++;tg=0}since=Date.now();found=1;paint();point()}else{const f=m.found||Date.now()-since<5000?1:0;if(f!==found){found=f;paint()}}})
-setInterval(()=>{if(i>=0)point()},300)
+addEventListener('message',e=>{const m=e.data;if(!m?.guide||m.id!==[i,st,tg].join('.'))return;if(m.done)on();else{if(m.found)seenAt=Date.now();const f=m.found||Date.now()-since<5000?1:0;if(f!==found){found=f;paint()}}})
+setInterval(()=>{if(i<0)return;point();const w=Object.values(made).find(p=>p.classList.contains('on')&&p.dataset.u===step()?.[0]);if(w&&!w.alive&&Date.now()-w.at<30000)seenAt=Date.now();const l=st<S[i].do.length&&Date.now()-seenAt>10000?1:0;if(l!==late){late=l;paint()}},300)
 function show(){if(i<0)localStorage.removeItem('slides');document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
  document.body.classList.remove('ck');if(i<0){n.textContent='ทุกขั้นของเดโม';t.children[0].textContent=`เดโมงานทีม ${S.length} ฉาก`;t.children[1].textContent='กรอบสีแดง = กดตรงนี้ · กรอบสีเขียว = ดูตรงนี้ · สีเหลือง = กดเพื่อคัดลอก แล้วกด Cmd+V ในช่อง · จบฉากแล้วตรวจสไลด์';prev.disabled=true;next.disabled=LONG;if(LONG)t.children[0].textContent='ยาวเกินไป: ไม่เกิน 10 ฉาก ฉากละไม่เกิน 6 ขั้น';return}
  list(steps,i)
 for(const p of Object.values(made))p.classList.remove('on')
- S[i].p.forEach(pane);lv.textContent=G[S[i].g][0]+' · '+G[S[i].g][1];lv.style.setProperty('--g',G[S[i].g][2]);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i].t;t.children[1].textContent=S[i].s;prev.disabled=false;next.disabled=i===S.length-1;[...steps.children].forEach((li,j)=>li.onclick=()=>{if(j!==st)jump(j)});jump(0)}
+ S[i].p.forEach(pane);lv.textContent=G[S[i].g][0]+' · '+G[S[i].g][1];lv.style.setProperty('--g',G[S[i].g][2]);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i].t;t.children[1].textContent=S[i].s;prev.disabled=false;next.disabled=false;[...steps.children].forEach((li,j)=>li.onclick=()=>{if(j!==st)jump(j)});jump(0)}
 const [prev,n,t,next,steps,lv]=['prev','n','t','next','steps','lv'].map(x=>document.getElementById(x))
-prev.onclick=()=>{i--;show()};next.onclick=()=>{if(document.body.classList.contains('ck')&&ck<(S[i].c||[]).length){nowBox.classList.remove('ask');void nowBox.offsetWidth;nowBox.classList.add('ask');return}i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
+prev.onclick=()=>{i--;show()};next.onclick=()=>{if(i>=0&&st<S[i].do.length){note(st,'กดถัดไปก่อนทำครบ '+S[i].do.length+' ขั้น');st=S[i].do.length;tg=0;fresh();return}if(i>=0&&ck<(S[i].c||[]).length){nowBox.classList.remove('ask');void nowBox.offsetWidth;nowBox.classList.add('ask');return}i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
 </script></body></html>

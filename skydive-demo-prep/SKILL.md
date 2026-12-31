@@ -47,15 +47,16 @@ Skydive presses faster than people can follow, and its own chat is outside the p
 
 - Tell Skydive in the message: say in one short line per step what you are doing and what you will press, then press only inside the red box, and wait until it moves. If there is no box, follow the words on the card.
 - Do not count on Skydive to draw on the screen; the page does it.
-- Prove the boxes with `example/guidewalk.mjs`: it presses only what the red box shows, through all scenes. Restore the copy before and after. The walk presses **ตรง** only to get on: its marks prove nothing about the slides. A label that differs by one letter leaves the viewer without a box.
+- Prove the boxes with `example/guidewalk.mjs`: it presses only what the red box shows, through all scenes. Restore the copy before and after. The walk answers **ยังไม่ได้เห็น** to every slide: it is no judge of them. A label that differs by one letter leaves the viewer without a box.
 
 ## Slides that go with the demo
 
 When there are slides, the demo also checks them: is what the slide says true and possible in the program?
 
-- After the last step of a scene the bar shows the slide picture and one sentence, "สไลด์บอกว่า: …", with three buttons: **ตรง**, **ไม่ตรง** (a box opens for what is different) and **ยังไม่ได้เห็น**. "ถัดไป" waits for the answer. One or two per scene, only what that scene has just shown: if the slide speaks of a status, a green box points at that status, on the job the slide means.
+- After the last step of a scene the bar shows the slide picture and one sentence, "สไลด์บอกว่า: …", with three buttons: **ตรง**, **ไม่ตรง** (a box opens for what is different) and **ยังไม่ได้เห็น**. "ถัดไป" waits for the answer, and pressing it early leads to the slide questions, never past them. One or two per scene, only what that scene has just shown: if the slide speaks of a status, a green box points at that status, on the job the slide means. Use `is('job name','status')` in `scenes.js`: it takes only the badge in the header of that job and the whole word, so a finished part never passes for the finished job. Try it once on purpose with a wrong status: no box may appear.
 - Claims that no scene shows get one extra scene, inside the limit of 10. List the claims nobody presses in `NOT` in `scenes.js`; the result page shows them, and the handover says them too.
-- The last scene opens a result page: how many are true, which are not, which were not answered.
+- A result that never comes must not stop the demo. After 10 seconds without a box the bar offers **ไม่พบผลนี้ ไปต่อ**: it notes the step and goes on.
+- The last scene opens a result page: how many are true, which are not and why, which were not checked, and every step that did not go as written.
 
 ## When customers are in the room
 
