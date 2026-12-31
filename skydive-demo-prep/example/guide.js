@@ -31,7 +31,7 @@
   function find(t) {
     const d = dialog()
     for (const root of d && !t.page ? [d, document] : [document]) {
-      const e = t.css ? (l => t.last ? l[l.length - 1] : l[0])([...root.querySelectorAll(t.css)].filter(e => shown(e) && (!t.has || e.textContent.includes(t.has)))) : byText(root, clean(t.b || t.see), t)
+      const e = t.css ? (l => { const e = t.last ? l[l.length - 1] : l[0]; return e && t.see ? byText(e, clean(t.see), t) : e })([...root.querySelectorAll(t.css)].filter(e => shown(e) && (!t.has || e.textContent.includes(t.has)))) : byText(root, clean(t.b || t.see), t)
       if (e) return e
     }
   }
@@ -75,5 +75,6 @@
     tell({ found: el ? 1 : 0 }); draw()
   }
   addEventListener('click', e => { if (cur && !cur.see && !cur.paste && el && (el.contains(e.target) || e.target.contains?.(el) && e.target.closest?.(CLICK))) { const id = cur.id; setTimeout(() => { if (cur?.id === id) done() }, 120) } }, true)
+  setInterval(() => { if ((document.body?.innerText || '').trim().length > 40) parent.postMessage({ guide: 1, alive: 1 }, '*') }, 1000)
   setInterval(look, 200); addEventListener('scroll', draw, true); addEventListener('resize', draw)
 })()

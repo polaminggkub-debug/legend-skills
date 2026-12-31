@@ -31,8 +31,8 @@ iframe{border:0;position:absolute;inset:0;transform-origin:0 0}
 .cp.now{outline:4px solid #e11d48;outline-offset:2px}
 #now{display:flex;gap:14px;align-items:center;margin:8px 8px 0;background:#fff;color:#0f172a;border-radius:10px;padding:7px 14px;font-size:18px;line-height:1.35;border-left:10px solid var(--c,#e11d48);min-height:44px}body.cover #now{display:none}
 #now b{color:var(--c,#0f172a)}#now .a{flex:1 1 0;min-width:0}#now .d{flex:1 1 0;min-width:0;color:#be123c;font-weight:700}#now small{display:block;font-size:13px;color:#475569;font-weight:400}
-#now img{height:150px;border:2px solid #334155;border-radius:6px;cursor:zoom-in}#now.ck{border-color:#334155}#now.ck p{margin:0 0 8px;font-size:21px;font-weight:700}#now.ck button{font-size:18px;padding:9px 20px;margin-right:10px;color:#fff}.y{background:#15803d}.x{background:#be123c}.g{background:#334155;color:#fff}
-body.ck #steps{display:none}#next.go{animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 0 7px #22c55e66}}
+#now img{height:150px;border:2px solid #334155;border-radius:6px;cursor:zoom-in}#now.ck{border-color:#334155}#now.ck p{margin:0 0 8px;font-size:21px;font-weight:700}#now.ck input{display:block;margin-top:8px;font-size:18px;padding:8px 12px;width:min(520px,90%);border:3px solid #be123c;border-radius:8px}#now.ck button{font-size:18px;padding:9px 20px;margin-right:10px;color:#fff}.y{background:#15803d}.x{background:#be123c}.g{background:#334155;color:#fff}
+body.ck #steps{display:none}#now.ask{animation:pu 0.4s 3}#next.go{animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 0 7px #22c55e66}}
 #big{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;cursor:zoom-out}#big.on{display:grid}#big img{max-width:96vw;max-height:94vh}
 #sum{position:fixed;inset:0;background:#0b1220ee;display:none;z-index:8;padding:30px;overflow:auto}#sum.on{display:block}#sum>div{max-width:1100px;margin:auto;background:#fff;color:#0f172a;border-radius:14px;padding:20px 26px;font-size:17px;line-height:1.5}#sum h2{margin:0 0 10px;font-size:28px}#sum li.no{color:#be123c;font-weight:700}#sum li.un{color:#b45309}
 </style></head><body>
@@ -46,7 +46,7 @@ function pane([u,path,zoom=S[i].p.length>2?.6:S[i].p.length>1?.8:1],order){
   const w=el('div','w',p),f=el('iframe','',w);f.title=WHO[u][0];f.allow='clipboard-read;clipboard-write'
   f.style.cssText=`width:${100/zoom}%;height:${100/zoom}%;transform:scale(${zoom})`
   const o=`http://${u}.localhost:${location.port}`;f.src=path==='@login'?o+'/login':`${o}/demo-enter.html?u=${u}&next=${encodeURIComponent(path)}`}
- p.style.order=order;p.classList.add('on')}
+ p.style.order=order;p.classList.add('on');p.at??=Date.now()}
 function list(ol,k){S[k].do.forEach(([u,x],j)=>{const li=el('li','',ol);li.style.setProperty('--c',WHO[u][2]);el('span','k',li).textContent=j+1
   const w=el('div','w2',li);el('b','',w).textContent=WHO[u][0]+': ';x.split(/(\*[^*]+\*|=[^=]+=)/).forEach(y=>{const m=y[0];if(m==='*')el('em',y.length<21?'nw':'',w).textContent=y.slice(1,-1);else if(m==='='){const c=el('button','cp',w),v=y.slice(1,-1);c.textContent=v;c.title='กดเพื่อคัดลอก';c.onclick=async e=>{e.stopPropagation();await navigator.clipboard.writeText(v);document.querySelectorAll('.cp.ok').forEach(o=>o.classList.remove('ok'));c.classList.add('ok')}}else el('span','',w).textContent=y})})}
 let g0=0;S.forEach((s,k)=>{const A=document.getElementById('all');if(s.g!==g0){g0=s.g;const h=el('div','gh',A);h.style.setProperty('--g',G[g0][2]);const j=el('button','',document.getElementById('gs'));j.style.setProperty('--g',G[g0][2]);j.textContent=G[g0][0];j.onclick=()=>h.scrollIntoView({behavior:'smooth'});el('b','',h).textContent=G[g0][0];el('span','',h).textContent=G[g0][1];el('em','',h).textContent=S.filter(x=>x.g===g0).length+' ฉาก'}
@@ -68,13 +68,20 @@ function paint(){if(i<0)return;[...steps.children].forEach((li,j)=>{li.classList
   const d=el('div','d',nowBox);el('small','',d).textContent=t?.see?'ดูในกรอบสีเขียว':'ต่อไปกดในกรอบสีแดง';el('span','',d).textContent=(t?.paste?'กดข้อความสีเหลืองเพื่อคัดลอก แล้ววางในช่อง: '+t.paste:words(t||{b:''}))+(found?'':' · ยังไม่เห็น เลื่อนหาในจอของ'+WHO[u][0]);return}
  const c=(S[i].c||[])[ck];nowBox.style.removeProperty('--c')
  if(!c){const a=el('div','a',nowBox);el('p','',a).textContent=i===S.length-1?'ครบทุกฉากแล้ว':'จบฉากนี้แล้ว กด “ถัดไป”';if(i===S.length-1){const g=el('button','g',a);g.textContent='ดูผลตรวจสไลด์';g.onclick=result}return}
- const im=el('img','',nowBox);im.src='slides/'+c[0]+'.jpg';im.alt='สไลด์: '+c[1];im.onclick=()=>{big.replaceChildren();el('img','',big).src=im.src;big.classList.add('on')}
+ const im=el('img','',nowBox);im.src='slides/'+c[0]+'.jpg';im.alt='';im.onerror=()=>im.remove();im.onclick=()=>{big.replaceChildren();el('img','',big).src=im.src;big.classList.add('on')}
  const a=el('div','a',nowBox);el('small','',a).textContent=`ตรวจสไลด์ ${ck+1} จาก ${S[i].c.length} · สิ่งที่เพิ่งเห็นบนจอ ตรงกับสไลด์นี้ไหม (กดรูปเพื่อขยาย)`;el('p','',a).textContent='สไลด์บอกว่า: '+c[1]
- for(const [k,w,v] of [['y','ตรง',1],['x','ไม่ตรง',0]]){const q=el('button',k,a);q.textContent=w;q.onclick=()=>{const o=memo();o[(i+1)+'.'+(ck+1)]=v;keep(o);ck++;paint()}}}
-function result(){const o=memo(),d=el('div');sum.replaceChildren(d);const all=S.flatMap((s,k)=>(s.c||[]).map((c,j)=>[k+1,c[1],o[(k+1)+'.'+(j+1)]]));el('h2','',d).textContent=`ผลตรวจสไลด์: ตรง ${all.filter(x=>x[2]===1).length} · ไม่ตรง ${all.filter(x=>x[2]===0).length} · ยังไม่ได้ตอบ ${all.filter(x=>x[2]===undefined).length}`
- const l=el('ol','',d);for(const [k,w,v] of all)el('li',v===1?'':v===0?'no':'un',l).textContent=`ฉาก ${k}: ${w} — ${v===1?'ตรง':v===0?'ไม่ตรง':'ยังไม่ได้ตอบ'}`;const g=el('button','g',d);g.textContent='ปิด';g.onclick=()=>sum.classList.remove('on');sum.classList.add('on')}
+ const put=v=>{const o=memo();o[(i+1)+'.'+(ck+1)]=v;keep(o);ck++;paint()}
+ for(const [k,w,v] of [['y','ตรง',1],['x','ไม่ตรง',0],['g','ยังไม่ได้เห็น',2]]){const q=el('button',k,a);q.textContent=w;q.onclick=()=>{if(v)return put(v);if(a.querySelector('input'))return;const f=el('input','',a);f.placeholder='ต่างตรงไหน พิมพ์สั้น ๆ แล้วกด Enter';f.onkeydown=e=>{if(e.key==='Enter')put([f.value.trim()])};f.focus()}}}
+function result(){const o=memo(),d=el('div');sum.replaceChildren(d);const kind=v=>v===1?1:Array.isArray(v)?0:2,all=S.flatMap((s,k)=>(s.c||[]).map((c,j)=>[k+1,c[1],o[(k+1)+'.'+(j+1)]])),count=k=>all.filter(x=>kind(x[2])===k).length
+ el('h2','',d).textContent=`ผลตรวจสไลด์: ตรง ${count(1)} · ไม่ตรง ${count(0)} · ยังไม่ได้ตรวจ ${count(2)}`
+ const l=el('ol','',d);for(const [k,w,v] of all)el('li',['no','','un'][kind(v)],l).textContent=`ฉาก ${k}: ${w} — ${kind(v)===1?'ตรง':kind(v)===2?'ยังไม่ได้ตรวจ':'ไม่ตรง'+(v[0]?': '+v[0]:'')}`
+ if(NOT.length){el('b','',d).textContent='อยู่ในสไลด์ แต่เดโมนี้ไม่ได้ลอง';const u=el('ul','',d);NOT.forEach(x=>el('li','un',u).textContent=x)}
+ const g=el('button','g',d);g.textContent='ปิด';g.onclick=()=>sum.classList.remove('on');sum.classList.add('on')}
 big.onclick=()=>big.classList.remove('on')
 function jump(j){st=j;tg=0;ck=0;since=Date.now();found=1;paint();point()}
+// a person's screen that stays empty for 12 seconds is opened again by itself, three times at most
+addEventListener('message',e=>{if(e.data?.alive)for(const p of Object.values(made))if(p.querySelector('iframe').contentWindow===e.source)p.alive=1})
+setInterval(()=>{for(const p of Object.values(made)){if(p.alive||!p.classList.contains('on')||Date.now()-p.at<12000||p.again>=3)continue;p.again=(p.again||0)+1;p.at=Date.now();const f=p.querySelector('iframe');console.log('opened again',p.dataset.u);f.src=f.src}},1000)
 addEventListener('message',e=>{const m=e.data;if(!m?.guide||m.id!==[i,st,tg].join('.'))return;if(m.done){tg++;if(tg>=(step()[3]||[]).length){st++;tg=0}since=Date.now();found=1;paint();point()}else{const f=m.found||Date.now()-since<5000?1:0;if(f!==found){found=f;paint()}}})
 setInterval(()=>{if(i>=0)point()},300)
 function show(){if(i<0)localStorage.removeItem('slides');document.body.classList.toggle('cover',i<0);steps.replaceChildren();next.textContent=i<0?'เริ่มเดโม ▶':'ถัดไป ▶'
@@ -83,5 +90,5 @@ function show(){if(i<0)localStorage.removeItem('slides');document.body.classList
 for(const p of Object.values(made))p.classList.remove('on')
  S[i].p.forEach(pane);lv.textContent=G[S[i].g][0]+' · '+G[S[i].g][1];lv.style.setProperty('--g',G[S[i].g][2]);n.textContent=`ฉาก ${i+1} / ${S.length}`;t.children[0].textContent=S[i].t;t.children[1].textContent=S[i].s;prev.disabled=false;next.disabled=i===S.length-1;[...steps.children].forEach((li,j)=>li.onclick=()=>{if(j!==st)jump(j)});jump(0)}
 const [prev,n,t,next,steps,lv]=['prev','n','t','next','steps','lv'].map(x=>document.getElementById(x))
-prev.onclick=()=>{i--;show()};next.onclick=()=>{i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
+prev.onclick=()=>{i--;show()};next.onclick=()=>{if(document.body.classList.contains('ck')&&ck<(S[i].c||[]).length){nowBox.classList.remove('ask');void nowBox.offsetWidth;nowBox.classList.add('ask');return}i++;show()};i=Math.min(S.length,Math.max(0,+new URLSearchParams(location.search).get('scene')||0))-1;if(LONG)i=-1;show()
 </script></body></html>

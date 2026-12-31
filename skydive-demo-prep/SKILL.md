@@ -47,14 +47,14 @@ Skydive presses faster than people can follow, and its own chat is outside the p
 
 - Tell Skydive in the message: say in one short line per step what you are doing and what you will press, then press only inside the red box, and wait until it moves. If there is no box, follow the words on the card.
 - Do not count on Skydive to draw on the screen; the page does it.
-- Prove the boxes with `example/guidewalk.mjs`: it presses only what the red box shows, through all scenes. Restore the copy before and after. A label that differs by one letter leaves the viewer without a box.
+- Prove the boxes with `example/guidewalk.mjs`: it presses only what the red box shows, through all scenes. Restore the copy before and after. The walk presses **ตรง** only to get on: its marks prove nothing about the slides. A label that differs by one letter leaves the viewer without a box.
 
 ## Slides that go with the demo
 
 When there are slides, the demo also checks them: is what the slide says true and possible in the program?
 
-- After the last step of a scene the bar shows the slide picture and one sentence, "สไลด์บอกว่า: …", with two buttons, **ตรง** and **ไม่ตรง**. One or two per scene, only what that scene has just shown.
-- Claims that no scene shows get one extra scene, inside the limit of 10. Say in the handover which claims nobody pressed.
+- After the last step of a scene the bar shows the slide picture and one sentence, "สไลด์บอกว่า: …", with three buttons: **ตรง**, **ไม่ตรง** (a box opens for what is different) and **ยังไม่ได้เห็น**. "ถัดไป" waits for the answer. One or two per scene, only what that scene has just shown: if the slide speaks of a status, a green box points at that status, on the job the slide means.
+- Claims that no scene shows get one extra scene, inside the limit of 10. List the claims nobody presses in `NOT` in `scenes.js`; the result page shows them, and the handover says them too.
 - The last scene opens a result page: how many are true, which are not, which were not answered.
 
 ## When customers are in the room
@@ -70,6 +70,7 @@ The presenter explains with slides and does not press live. Customers press by t
 
 - The starter puts the data back to the beginning. To stop and continue later, the owner needs a second opener without the reset; say which one is which.
 - A sample file button that always gives the same file breaks a "send a new version" scene: the program rightly refuses an identical file. Give a different file on each press.
+- A person's screen may stay empty right after a restore. The page opens it again by itself after 12 seconds, and `demo-enter.html` tries the sign-in again.
 - Frames on one page share one browser history: "back" or × in one person's screen moves another person's screen. `example/guide.js` gives each frame its own history.
 - One browser holds one sign-in per address. Give each person their own: `http://<person>.localhost:<port>`.
 - An app may switch to developer mode when its API address holds `localhost` or `127.0.0.1`. `http://[::1]:<port>` avoids it.
@@ -77,4 +78,4 @@ The presenter explains with slides and does not press live. Customers press by t
 - After a database restore, set the running numbers back, or document numbers jump.
 - Muted mic and no touching the mouse while it runs: listening uses minutes, and the mouse can pause it.
 
-The example stage and scenes are from a team-task demo with made-up people. Copy them to a new folder, then change people, scenes, ports and `DEMO_PASSWORD`. Remove the private copy when the demo is over.
+The example files belong together and are from a team-task demo with made-up people. Copy them to a new folder on the test server, then change in all of them: the folder `my-demo`, the database stack `mydemo`, the ports 4581 (page) and 63821 (API), `DEMO_PASSWORD`, the people and the scenes. Put one picture per slide named in `scenes.js` in `bin/slides/<slide id>.jpg`; without a picture the page shows only the sentence. `demo-file.js` gives file buttons a drawn sample picture. Remove the private copy when the demo is over.
