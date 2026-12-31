@@ -73,6 +73,7 @@ The presenter explains with slides and does not press live. Customers press by t
 - A sample file button that always gives the same file breaks a "send a new version" scene: the program rightly refuses an identical file. Give a different file on each press.
 - A person's screen may stay empty right after a restore. The page opens it again by itself after 12 seconds, and `demo-enter.html` tries the sign-in again.
 - Frames on one page share one browser history: "back" or × in one person's screen moves another person's screen. `example/guide.js` gives each frame its own history.
+- A tunnel over a shared ssh connection (`ControlMaster`) dies with the shell that opened it, in the middle of the demo. The starter opens its own connection and opens it again after a drop. Drop it once on purpose.
 - One browser holds one sign-in per address. Give each person their own: `http://<person>.localhost:<port>`.
 - An app may switch to developer mode when its API address holds `localhost` or `127.0.0.1`. `http://[::1]:<port>` avoids it.
 - Chrome's "save password" and translate pop-ups cover the demo. The starter's own profile turns them off.
