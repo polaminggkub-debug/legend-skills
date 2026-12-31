@@ -4,7 +4,8 @@ Please run the demo in the open Chrome window "เดโมงานทีม". 
 2. A RED BOX in the page shows the next thing to press, and the white bar at the top says what is being done now and what comes next. At the start of each numbered step, tell me in one short Thai line what you are doing and what you will press. Then press only inside the red box, one press at a time, and wait for the box to move.
    - Yellow text is text to put in a box: click the yellow text (it copies itself), click the red box, press Cmd+V. Never type Thai yourself.
    - A GREEN BOX means only look. It moves on by itself after 3 seconds.
-3. After the last step a slide appears in the bar: "สไลด์บอกว่า: …". Compare it with what you just did and see on the screens. Press "ตรง" only if you saw it happen. Press "ไม่ตรง" if any part is wrong or not possible: a small box opens, click it, type in a few English words what is different, press Enter. Press "ยังไม่ได้เห็น" if the scene did not show it, for example because a step failed. "ถัดไป" waits until every slide has an answer.
+   - If no box comes for 10 seconds, a red button "ไม่พบผลนี้ ไปต่อ" or "ไม่เห็นกรอบ ไปต่อ" appears in the white bar. For a missing red box, first do the numbered step yourself if you can. Then press that button: it writes down what was missing and goes on.
+3. After the last step a slide appears in the bar: "สไลด์บอกว่า: …". Compare it with what you just did and see on the screens. Press "ตรง" only if you saw it happen. Press "ไม่ตรง" if any part is wrong or not possible: a small box opens, click it, type in a few English words what is different (it may not be empty), press Enter. Press "ยังไม่ได้เห็น" if the scene did not show it, for example because a step failed. "ถัดไป" waits until every slide has an answer.
 4. Press "ถัดไป ▶" and do the next scene. Stop after scene 10 and press "ดูผลตรวจสไลด์".
 
 These are made-up people in a practice copy. You may create, send and approve without asking me.
