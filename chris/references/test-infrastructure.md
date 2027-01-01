@@ -6,6 +6,35 @@ Control clocks, randomness, IDs, locale, timezone, seeds, fixtures, and cleanup.
 Give each test isolated data. Avoid order dependencies and shared mutable state.
 Use local/ephemeral dependencies where practical; keep secrets out of output.
 
+## Dates in tests
+
+A fixed date that the code compares with the real clock is a time bomb: the test
+passes today and fails when the date comes. Moving it to a later fixed date only
+postpones the failure.
+
+| What the test needs | Use |
+|---|---|
+| Any future or past day | Today plus or minus N days |
+| A weekday or a month end | A date chosen by rule from today: the next Monday at least N weeks ahead, the next year with the same calendar |
+| An exact calendar case (leap day, midnight, year change) | A clock the test controls: fake timers, or the time passed in as a parameter |
+| A fixed date the code never compares with the real clock | Keep it |
+
+- Do not use plain "today + N" for a rule about weekdays, holidays, or month
+  ends: the test then passes on some days and fails on others.
+- Do not mix two clocks in one test. If the code stores the real time and the
+  test passes a simulated one, set the stored value too. Put the simulated dates
+  ahead of the real time only when the case does not need a past date: a late or
+  expired case moved ahead no longer tests being late or expired.
+- Calculate the expected date independently, not with the function under test.
+- Databases: faking `now()` through `search_path` misses each function whose own
+  `search_path` leaves out the fake. Replacing a shared function in a test can collide with
+  tests that run at the same time. Prefer dates worked out from `now()`.
+- Proof: run the test with the clock moved, before and after the repair. Move only
+  the clock of a private process or container. Print the clock in the evidence:
+  without that line a green run proves nothing. Cover the day it breaks, a month
+  end, and a later year.
+- Found one? Search for its siblings. One date break is rarely alone.
+
 ## Boundary and UI tests
 
 Use contract tests at service boundaries. Keep E2E to critical user journeys
