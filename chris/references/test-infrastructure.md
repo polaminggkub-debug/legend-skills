@@ -22,11 +22,12 @@ postpones the failure.
 - Do not use plain "today + N" for a rule about weekdays, holidays, or month
   ends: the test then passes on some days and fails on others.
 - Do not mix two clocks in one test. If the code stores the real time and the
-  test passes a simulated one, set the stored value too, or put the simulated
-  dates ahead of the real time.
+  test passes a simulated one, set the stored value too. Put the simulated dates
+  ahead of the real time only when the case does not need a past date: a late or
+  expired case moved ahead no longer tests being late or expired.
 - Calculate the expected date independently, not with the function under test.
-- Databases: faking `now()` through `search_path` misses every function that sets
-  its own `search_path`. Replacing a shared function in a test can collide with
+- Databases: faking `now()` through `search_path` misses each function whose own
+  `search_path` leaves out the fake. Replacing a shared function in a test can collide with
   tests that run at the same time. Prefer dates worked out from `now()`.
 - Proof: run the test with the clock moved, before and after the repair. Move only
   the clock of a private process or container. Print the clock in the evidence:
